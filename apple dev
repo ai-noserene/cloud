@@ -1,0 +1,28 @@
+import UIKit
+
+class FigureCell: UIStackView {
+    var systemImageName: String!
+    var imageTitle: String!
+    var imageLabel: UILabel!
+    var titleImageView: UIImageView!
+    
+    required init(coder: NSCoder) {
+        super.init(coder: coder)
+        setupFigureCell()
+    }
+    
+    init(systemImageName: String, imageTitle: String) {
+        super.init(frame: .zero)
+        
+        self.systemImageName = systemImageName
+        self.imageTitle = imageTitle
+        
+        setupFigureCell()
+
+        self.addInteraction(UILargeContentViewerInteraction())
+        self.showsLargeContentViewer = true
+        self.largeContentImage = UIImage(systemName: systemImageName)
+        self.scalesLargeContentImage = true
+        self.largeContentTitle = imageTitle
+    }
+}
